@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hungama TV — Famous Cartoons</title>
+  <style>
+    :root{
+      --bg:#0f1225; --panel:#171a38; --panel-2:#1d2147; --text:#eef1ff; --muted:#a7b1ff;
+      --brand:#6e8bff; --brand-2:#9d74ff; --accent:#ffd166; --danger:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body
+    { margin:0;
+      height:100%;
+      font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:radial-gradient(1200px 600px at 10% -10%, #1a1d3d 0%, #0f1225 60%) no-repeat fixed}
+      a{color:var(--accent);
+      text-decoration:none;
+      
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(8px);
+      background:linear-gradient(180deg, rgba(15,18,37,.85), rgba(15,18,37,.65));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .wrap{
+      max-width:1100px;
+      margin:auto;
+      padding:16px;
+    }
+    .title
+    { display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+    }
+    .title h1
+    { margin:0;
+      font-size:clamp(20px,4vw,28px);
+    }
+    .subtitle{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .controls {
+       display:grid;
+      grid-template-columns:1fr 170px 170px 160px;gap:12px;
+      margin-top:14px;
+     }
+    .control{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:var(--panel);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .control input,.control select{
+      flex:1;
+      background:transparent;
+      border:0;
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius:18px;
+      background:linear-gradient(160deg,var(--panel),var(--panel-2));
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:0 8px 24px rgba(0,0,0,.25);
+    }
+    .banner{
+      height:120px;
+      background:linear-gradient(120deg, #6e8bff40, #9d74ff40), radial-gradient(400px 120px at 10% 10%, #ffffff10, transparent 60%);
+    }
+    .content{
+      padding:14px;
+    }
+    .badge
+    { display:inline-flex;
+      gap:6px;
+      align-items:center
+      ;font-size:12px
+      ;color:#e9edff;
+      background:#ffffff12;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid #ffffff1a;
+    }
+    .titleRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin:8px 0 6px;
+    }
+    .titleRow h3{
+      margin:0;
+      font-size:18px;
+    }
+    .desc{
+      color:#dbe1ff;
+      opacity:.9;
+      font-size:14px;
+      line-height:1.35;
+      min-height:40px;
+    }
+
+    .meta{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .chip{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#ffffff12;
+      border:1px solid #ffffff1a;
+    }
+
+    .card footer{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+    }
+    .btn{
+      appearance:none;
+      border:0;
+      border-radius:12px;
+      padding:8px 10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn.primary
+    { background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      color:white;
+    }
+    .btn.ghost{
+      background:#ffffff10;
+      color:var(--text);
+      border:1px solid #ffffff1a;
+    }
+    .fav{
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:#00000050;
+      border:1px solid #ffffff2a;
+      border-radius:12px;
+      padding:6px 8px;
+      cursor:pointer;
+    }
+    .fav.active{
+      background:var(--danger);
+    }
+    .empty{
+      opacity:.8;
+      text-align:center;
+      padding:40px;
+      border:1px dashed #ffffff2a;
+      border-radius:16px;
+      background:#ffffff06;
+    }
+
+    .footer{margin:32px 0 60px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .controls{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,auto);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <div class="logo">H</div>
+        <div>
+          <h1>Hungama TV — Famous Cartoons</h1>
+          <p class="subtitle">Search, filter, and favorite your classic Hungama shows (Hindi‑dubbed fan list).</p>
+        </div>
+      </div>
+      <div class="controls" id="controls">
+        <label class="control" title="Search by title, genre, country">
+          🔎 <input id="q" placeholder="Search Shinchan, Doraemon, Hattori…" />
+        </label>
+        <label class="control">
+          🗓️ <select id="era">
+            <option value="all">All Years</option>
+            <option>1960s</option>
+            <option>1970s</option>
+            <option>1980s</option>
+            <option>1990s</option>
+            <option>2000s</option>
+            <option>2010s</option>
+          </select>
+        </label>
+        <label class="control">
+          🎭 <select id="genre">
+            <option value="all">All genres</option>
+            <option>Comedy</option>
+            <option>Adventure</option>
+            <option>Action</option>
+            <option>Kids</option>
+            <option>Slice of Life</option>
+            <option>Mystery</option>
+            <option>Sci‑Fi</option>
+          </select>
+        </label>
+        <label class="control">
+          ↕️ <select id="sort">
+            <option value="title">Sort: A → Z</option>
+            <option value="year">Sort: Old → New</option>
+            <option value="yearDesc">Sort: New → Old</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div id="empty" class="empty" style="display:none">No matches. Try clearing filters.</div>
+    <p class="footer">This fan‑made catalog is for educational/demo use. © 2025</p>
+  </main>
+
+<script>
+const SHOWS = [
+  {
+    id:"shinchan", title:"Shinchan (Crayon Shin‑chan)", year:1992, era:"1990s",
+    genre:["Comedy","Slice of Life"], country:"Japan",
+    desc:"Mischievous Shinnosuke causes everyday chaos with family and friends.",
+    color:"linear-gradient(120deg,#ff9a9e33,#fad0c433)"
+  },
+  { id:"doraemon", title:"Doraemon", year:1979, era:"1970s",
+    genre:["Adventure","Sci‑Fi"], country:"Japan",
+    desc:"A robotic cat helps Nobita with future gadgets—often with funny side effects.",
+    color:"linear-gradient(120deg,#a1c4fd33,#c2e9fb33)" },
+  { id:"kiteretsu", title:"Kiteretsu Daihyakka", year:1988, era:"1980s",
+    genre:["Adventure","Sci‑Fi"], country:"Japan",
+    desc:"Boy genius Kiteretsu invents devices with his robot Korosuke.",
+    color:"linear-gradient(120deg,#f6d36533,#fda08533)" },
+  { id:"hattori", title:"Ninja Hattori", year:1981, era:"1980s",
+    genre:["Action","Comedy"], country:"Japan",
+    desc:"A kind ninja protects and guides his friend Kenichi using ninja skills.",
+    color:"linear-gradient(120deg,#5ee7df33,#b490ca33)" },
+  { id:"perman", title:"Perman", year:1967, era:"1960s",
+    genre:["Action","Comedy"], country:"Japan",
+    desc:"A schoolboy moonlights as a tiny superhero with a big heart.",
+    color:"linear-gradient(120deg,#d4fc7933,#96e6a133)" },
+  { id:"scooby", title:"Scooby‑Doo!", year:1969, era:"1960s",
+    genre:["Mystery","Comedy"], country:"USA",
+    desc:"Teens and their talking Great Dane unmask costumed crooks.",
+    color:"linear-gradient(120deg,#84fab033,#8fd3f433)" },
+  { id:"pokemon", title:"Pokémon", year:1997, era:"1990s",
+    genre:["Adventure","Fantasy"], country:"Japan",
+    desc:"Ash and Pikachu travel, battle, and befriend Pokémon.",
+    color:"linear-gradient(120deg,#fddb9233,#f7ce6833)" },
+  { id:"ninjaboy", title:"Ninja Boy Rantaro", year:1993, era:"1990s",
+    genre:["Comedy","Action"], country:"Japan",
+    desc:"Young ninja trainees get into school shenanigans.",
+    color:"linear-gradient(120deg,#a18cd133,#fbc2eb33)" },
+  { id:"crayonFilms", title:"Shinchan Movies (Specials)", year:2000, era:"2000s",
+    genre:["Comedy","Adventure"], country:"Japan",
+    desc:"Weekend Hindi‑dubbed movie specials featuring Shinchan.",
+    color:"linear-gradient(120deg,#f093fb33,#f5576c33)" },
+  { id:"doraFilms", title:"Doraemon Movies (Specials)", year:2000, era:"2000s",
+    genre:["Adventure","Sci‑Fi"], country:"Japan",
+    desc:"Feature-length adventures of Doraemon & friends.",
+    color:"linear-gradient(120deg,#4facfe33,#00f2fe33)" },
+];
+
+const $ = (sel)=>document.querySelector(sel);
+const grid = $("#grid"), empty = $("#empty");
+const state = { q:"", era:"all", genre:"all", sort:"title", favs:new Set(JSON.parse(localStorage.getItem('hungama.favs')||'[]')) };
+
+function saveFavs(){ localStorage.setItem('hungama.favs', JSON.stringify([...state.favs])); }
+
+function render(){
+  const q = state.q.toLowerCase().trim();
+  let out = SHOWS.filter(s=>{
+    const matchesQ = !q || s.title.toLowerCase().includes(q) || s.genre.join(" ").toLowerCase().includes(q) || s.country.toLowerCase().includes(q);
+    const matchesEra = state.era==='all' || s.era===state.era;
+    const matchesGenre = state.genre==='all' || s.genre.includes(state.genre);
+    return matchesQ && matchesEra && matchesGenre;
+  });
+
+  out.sort((a,b)=>{
+    if(state.sort==='title') return a.title.localeCompare(b.title);
+    if(state.sort==='year') return a.year-b.year;
+    if(state.sort==='yearDesc') return b.year-a.year;
+  });
+
+  grid.innerHTML = out.map(cardHTML).join("");
+  empty.style.display = out.length?"none":"block";
+  // bind events
+  grid.querySelectorAll('[data-fav]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id = btn.getAttribute('data-fav');
+      if(state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+      saveFavs(); render();
+    });
+  });
+}
+
+function cardHTML(s){
+  const fav = state.favs.has(s.id);
+  return `
+    <article class="card" style="--glow: ${s.color}">
+      <div class="banner" style="background:${s.color}"></div>
+      <div class="content">
+        <span class="badge">${s.country} • ${s.era} • ${s.year}</span>
+        <div class="titleRow">
+          <h3>${s.title}</h3>
+          <button class="fav ${fav? 'active':''}" aria-label="Toggle favourite" data-fav="${s.id}">❤</button>
+        </div>
+        <p class="desc">${s.desc}</p>
+        <div class="meta">
+          ${s.genre.map(g=>`<span class="chip">${g}</span>`).join('')}
+        </div>
+        <footer>
+          <button class="btn primary" onclick="alert('This is a demo page. Add links to episodes or info pages here!')">Explore</button>
+          <button class="btn ghost" onclick="navigator.share? navigator.share({title:'${s.title}', text:'Check out ${s.title} on Hungama fan list!', url:location.href}).catch(()=>{}): copy('${s.title} — Hungama fan list: '+location.href)">Share</button>
+        </footer>
+      </div>
+    </article>`;
+}
+
+function copy(t){
+  navigator.clipboard?.writeText(t);
+}
+
+// wire controls
+$("#q").addEventListener('input', e=>{ state.q=e.target.value; render(); });
+$("#era").addEventListener('change', e=>{ state.era=e.target.value; render(); });
+$("#genre").addEventListener('change', e=>{ state.genre=e.target.value; render(); });
+$("#sort").addEventListener('change', e=>{ state.sort=e.target.value; render(); });
+
+render();
+</script>
+</body>
+</html>
